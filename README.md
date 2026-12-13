@@ -2,7 +2,7 @@
 
 > **Executive Summary:** A full-lifecycle **AI Agent Evaluation Studio** built to **evaluate** multi-step AI agents beyond final answer accuracy alone. It captures immutable chronological execution traces (`user_task` → `reasoning` → `tool_selection` → `tool_call` → `retry` → `final_answer`), runs pluggable `RuleBased`, `DeepEval`, and `RAGAS` evaluators side-by-side (`mock` and `live` modes), classifies hallucinations across 5 failure taxonomies, tracks `v1` vs `v2` agent regression deltas (`score_delta`, `accuracy_delta`, `hallucination_delta`), and supports Human Review overrides—verified with **41 passing backend tests at 94% coverage**, **Vitest**, and **Playwright E2E validation**.
 
-A production-style **AI Agent Evaluation Platform** for measuring, tracing, benchmarking, and auditing the complete AI agent execution lifecycle—beyond final answer accuracy alone.
+A production-style **AI Agent Evaluation Platform** for measuring, tracing, benchmarking, and auditing agent runs beyond final answer accuracy alone. It records and evaluates submitted or benchmark-generated traces; the current benchmark runner simulates execution or accepts caller-supplied overrides rather than invoking external live agent endpoints.
 
 ### Problem Statement
 Traditional LLM evals only check final response text, masking *why* multi-step agents fail in production: wrong tool selection, malformed parameters, futile retry loops, silent RAG context omissions, or uncalibrated LLM judges. **Agent Evaluation Platform** records immutable chronological step traces and grades intent, tools, retries, semantic grounding, and hallucinations side-by-side across releases.
