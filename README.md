@@ -4,6 +4,9 @@
 
 A production-style **AI Agent Evaluation Platform** for measuring, tracing, benchmarking, and auditing the complete AI agent execution lifecycle—beyond final answer accuracy alone.
 
+### Problem Statement
+Traditional LLM evals only check final response text, masking *why* multi-step agents fail in production: wrong tool selection, malformed parameters, futile retry loops, silent RAG context omissions, or uncalibrated LLM judges. **Agent Evaluation Platform** records immutable chronological step traces and grades intent, tools, retries, semantic grounding, and hallucinations side-by-side across releases.
+
 > **Repository Scope:** Standalone repository for **Project 2 (`agent-evaluation-platform`)**, completely independent of Project 1 (`llmops-platform`) and future Project 3.
 
 ---
@@ -103,8 +106,6 @@ Services:
 
 ## Application Screenshots
 
-> Capture UI screenshots into `docs/screenshots/` to showcase live visuals in GitHub.
-
 ### Overview Dashboard
 ![Overview Dashboard](docs/screenshots/overview-dashboard.png)
 *Displays Total Evaluations, Average Score, Hallucination Rate, Tool Accuracy, Completion Rate, Evaluation Trends, Agent Performance Trends, and Evaluator Reliability.*
@@ -201,3 +202,32 @@ Services:
 - **PostgreSQL CI & Container Smoke Pipeline:** Add GitHub Actions CI running `docker compose up`, `alembic upgrade head` against PostgreSQL 16, `pytest`, `vitest`, and `playwright test`.
 - **RBAC & SSO Authentication:** Add role-based permissions separating read-only viewers, benchmark operators, and human review approvers.
 - *(Note: Dynamic LLM auto-routing across models/providers remains scoped strictly to Project 3 and is intentionally excluded from this repository.)*
+
+---
+
+## Project Structure
+
+```text
+agent-evaluation-platform/
+├── backend/
+│   ├── alembic/                  # 5 incremental schema migrations across 14 tables
+│   ├── app/
+│   │   ├── api/v1/               # Agents, runs, traces, evaluations, benchmarks, datasets, analytics, reviews
+│   │   ├── core/                 # Config, JSON logging, recursive secret scrubbing
+│   │   ├── evaluation/           # BaseEvaluator, Registry, Engine, RuleBased, DeepEval, RAGAS adapters
+│   │   ├── models/               # SQLAlchemy async models (runs, steps, tool calls, hallucinations, snapshots)
+│   │   └── services/             # Agent, RunTrace, Benchmark, Dataset, Analytics, Review, Audit
+│   └── tests/                    # 41 pytest suites (unit, lifecycle, negative, security, concurrency)
+├── frontend/                     # React + TypeScript + Vite + Recharts UI + Playwright E2E
+├── docker/                       # Backend/Frontend Dockerfiles & Nginx proxy config
+├── docs/                         # Architecture, Workflow, Schema ERD, Datasets, API, Deployment, Testing
+├── docker-compose.yml            # Postgres 16 + FastAPI Backend + Nginx Frontend
+├── LICENSE
+└── README.md
+```
+
+---
+
+## License
+
+Distributed under the MIT License. See [`LICENSE`](LICENSE) for details.

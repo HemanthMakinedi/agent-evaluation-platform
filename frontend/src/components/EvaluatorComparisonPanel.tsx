@@ -167,7 +167,7 @@ export function EvaluatorComparisonPanel({
                     fontSize: "12px",
                   }}
                 />
-                <Bar dataKey="averageScore" name="Average Score %" fill="#6366f1" radius={[6, 6, 0, 0]} />
+                <Bar dataKey="averageScore" name="Average Score %" fill="#6366f1" radius={[6, 6, 0, 0]} isAnimationActive={false} />
               </BarChart>
             </ResponsiveContainer>
           </div>

@@ -382,24 +382,27 @@ export function BenchmarksPage() {
                       }}
                     />
                     <Legend wrapperStyle={{ fontSize: "12px" }} />
-                    <Bar dataKey="passRate" name="Pass Rate %" fill="#10b981" radius={[4, 4, 0, 0]} />
+                    <Bar dataKey="passRate" name="Pass Rate %" fill="#10b981" radius={[4, 4, 0, 0]} isAnimationActive={false} />
                     <Bar
                       dataKey="failureRate"
                       name="Failure Rate %"
                       fill="#f43f5e"
                       radius={[4, 4, 0, 0]}
+                      isAnimationActive={false}
                     />
                     <Bar
                       dataKey="skippedRate"
                       name="Skipped Rate %"
                       fill="#f59e0b"
                       radius={[4, 4, 0, 0]}
+                      isAnimationActive={false}
                     />
                     <Bar
                       dataKey="hallucinationRate"
                       name="Hallucination Rate %"
                       fill="#fb7185"
                       radius={[4, 4, 0, 0]}
+                      isAnimationActive={false}
                     />
                   </BarChart>
                 </ResponsiveContainer>
