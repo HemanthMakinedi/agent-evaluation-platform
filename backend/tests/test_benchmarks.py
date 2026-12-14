@@ -207,3 +207,15 @@ async def test_benchmark_runner_version_tracking_and_item_counts(client) -> None
     detail_resp = await client.get(f"/api/v1/benchmarks/runs/{bench_v1['evaluation_run_id']}")
     assert detail_resp.status_code == 200
     assert detail_resp.json()["evaluation_run_id"] == bench_v1["evaluation_run_id"]
+
+
+def test_item_index_override_takes_precedence_over_earlier_task_override():
+    from types import SimpleNamespace
+    from app.services.benchmark_service import BenchmarkService
+
+    item = SimpleNamespace(task="same task")
+    task_override = SimpleNamespace(item_index=None, task="same task", marker="task")
+    index_override = SimpleNamespace(item_index=2, task=None, marker="index")
+
+    selected = BenchmarkService._match_override(2, item, [task_override, index_override])
+    assert selected is index_override
