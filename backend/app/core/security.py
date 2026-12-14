@@ -29,8 +29,11 @@ _SECRET_PATTERNS = (
 def scrub_secrets(text: str) -> str:
     """Mask common credential tokens and inline secret assignments in free-form text."""
     cleaned = _SECRET_PATTERNS[0].sub(r"\1[REDACTED]", text)
-    for pattern in _SECRET_PATTERNS[1:6]:
-        cleaned = pattern.sub("[REDACTED_TOKEN]", cleaned)
+    cleaned = _SECRET_PATTERNS[1].sub("[REDACTED_KEY]", cleaned)
+    cleaned = _SECRET_PATTERNS[2].sub("[REDACTED_KEY]", cleaned)
+    cleaned = _SECRET_PATTERNS[3].sub("[REDACTED_TOKEN]", cleaned)
+    cleaned = _SECRET_PATTERNS[4].sub("[REDACTED_KEY]", cleaned)
+    cleaned = _SECRET_PATTERNS[5].sub("[REDACTED_TOKEN]", cleaned)
     return _SECRET_PATTERNS[6].sub(r"\1\2\3[REDACTED]\3", cleaned)
 
 
