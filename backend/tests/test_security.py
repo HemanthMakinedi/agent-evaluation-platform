@@ -151,3 +151,27 @@ async def test_failed_evaluator_error_artifact_redacts_api_keys(db_session) -> N
     assert "secret-bearer-xyz" not in raw_dump
     assert "[REDACTED" in raw_dump
     _ = scrub_secrets
+
+
+def test_secret_sanitization_covers_provider_tokens_and_inline_assignments() -> None:
+    raw = {
+        "headers": {"X-API-Key": "header-secret", "Cookie": "session=abc"},
+        "metadata": {
+            "note": "api_key=inline-secret and password: inline-password",
+            "github": "ghp_abcdefghijklmnopqrstuvwxyz123456",
+            "google": "AIza0123456789012345678901234567890123",
+        },
+        "safe": "ordinary text",
+    }
+    cleaned = sanitize_mapping(raw)
+    serialized = str(cleaned)
+    for secret in (
+        "header-secret",
+        "session=abc",
+        "inline-secret",
+        "inline-password",
+        "ghp_abcdefghijklmnopqrstuvwxyz123456",
+        "AIza0123456789012345678901234567890123",
+    ):
+        assert secret not in serialized
+    assert cleaned["safe"] == "ordinary text"
