@@ -126,10 +126,13 @@ class BenchmarkService:
         item: BenchmarkDatasetItem,
         overrides: list[BenchmarkExecutionOverride],
     ) -> Optional[BenchmarkExecutionOverride]:
+        # An explicit item index is unambiguous and must win even when a
+        # broader task-level override appears earlier in the request.
         for ov in overrides:
             if ov.item_index is not None and ov.item_index == index:
                 return ov
-            if ov.task and ov.task.strip() == item.task.strip():
+        for ov in overrides:
+            if ov.item_index is None and ov.task and ov.task.strip() == item.task.strip():
                 return ov
         return None
 
