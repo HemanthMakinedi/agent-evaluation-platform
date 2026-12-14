@@ -165,10 +165,10 @@ class RunTraceService:
             agent_id=agent.id,
             dataset_item_id=dataset_item_db_id,
             task=scrub_secrets(task),
-            expected_intent=expected_intent,
-            actual_intent=actual_intent,
-            expected_tool=expected_tool,
-            actual_tool=actual_tool,
+            expected_intent=scrub_secrets(expected_intent) if expected_intent is not None else None,
+            actual_intent=scrub_secrets(actual_intent) if actual_intent is not None else None,
+            expected_tool=scrub_secrets(expected_tool) if expected_tool is not None else None,
+            actual_tool=scrub_secrets(actual_tool) if actual_tool is not None else None,
             expected_arguments=(
                 sanitize_mapping(expected_arguments) if expected_arguments is not None else None
             ),
@@ -177,8 +177,8 @@ class RunTraceService:
             ),
             expected_answer=scrub_secrets(expected_answer) if expected_answer is not None else None,
             actual_answer=scrub_secrets(actual_answer) if actual_answer is not None else None,
-            expected_outcome=expected_outcome,
-            actual_outcome=actual_outcome,
+            expected_outcome=scrub_secrets(expected_outcome) if expected_outcome is not None else None,
+            actual_outcome=scrub_secrets(actual_outcome) if actual_outcome is not None else None,
             retrieved_contexts=(
                 [scrub_secrets(ctx) for ctx in retrieved_contexts]
                 if retrieved_contexts is not None
@@ -375,13 +375,13 @@ class RunTraceService:
             arguments=sanitize_mapping(tool_call.arguments)
             if tool_call.arguments is not None
             else None,
-            expected_arguments=tool_call.expected_arguments or run.expected_arguments,
+            expected_arguments=sanitize_mapping(tool_call.expected_arguments) if tool_call.expected_arguments is not None else run.expected_arguments,
             response_payload=sanitize_mapping(tool_call.response_payload)
             if tool_call.response_payload is not None
             else None,
             latency_ms=tool_call.latency_ms,
             status=tool_call.status.value,
-            error_message=tool_call.error_message,
+            error_message=scrub_secrets(tool_call.error_message) if tool_call.error_message is not None else None,
             attempt_number=tool_call.attempt_number,
             is_retry=tool_call.is_retry,
         )
@@ -421,15 +421,15 @@ class RunTraceService:
 
         prev_status = run.status
         if actual_intent is not None:
-            run.actual_intent = actual_intent
+            run.actual_intent = scrub_secrets(actual_intent)
         if actual_tool is not None:
-            run.actual_tool = actual_tool
+            run.actual_tool = scrub_secrets(actual_tool)
         if actual_arguments is not None:
-            run.actual_arguments = actual_arguments
+            run.actual_arguments = sanitize_mapping(actual_arguments)
         if actual_answer is not None:
-            run.actual_answer = actual_answer
+            run.actual_answer = scrub_secrets(actual_answer)
         if actual_outcome is not None:
-            run.actual_outcome = actual_outcome
+            run.actual_outcome = scrub_secrets(actual_outcome)
         if retry_succeeded is not None:
             run.retry_succeeded = retry_succeeded
         if total_latency_ms is not None:
